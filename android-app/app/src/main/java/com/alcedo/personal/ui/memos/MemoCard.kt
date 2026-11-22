@@ -49,18 +49,22 @@ fun MemoCard(
         elevation = CardDefaults.elevatedCardElevation(defaultElevation = 1.dp)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            val linkColor = MaterialTheme.colorScheme.primary
-            val annotatedBody = remember(memo.body, linkColor) {
-                buildLinkedText(memo.body, linkColor)
+            // リンクだけを共有したメモは本文が空なので、プレビューカードだけを表示する
+            val hasBody = memo.body.isNotBlank()
+            if (hasBody) {
+                val linkColor = MaterialTheme.colorScheme.primary
+                val annotatedBody = remember(memo.body, linkColor) {
+                    buildLinkedText(memo.body, linkColor)
+                }
+                Text(
+                    text = annotatedBody,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
             }
-            Text(
-                text = annotatedBody,
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurface
-            )
 
             if (url != null) {
-                Spacer(Modifier.height(8.dp))
+                if (hasBody) Spacer(Modifier.height(8.dp))
                 LinkPreviewCard(url = url, title = memo.sourceTitle)
             }
 

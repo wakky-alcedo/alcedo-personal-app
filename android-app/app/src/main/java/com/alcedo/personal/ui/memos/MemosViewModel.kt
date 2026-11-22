@@ -24,7 +24,7 @@ class MemosViewModel(app: Application) : AndroidViewModel(app) {
     val refreshing: StateFlow<Boolean> = _refreshing
 
     fun create(body: String, sourceUrl: String? = null, sourceTitle: String? = null) {
-        if (body.isBlank()) return
+        if (!MemoInputRules.canSave(body, sourceUrl)) return
         viewModelScope.launch { repo.create(body, sourceUrl, sourceTitle) }
     }
 

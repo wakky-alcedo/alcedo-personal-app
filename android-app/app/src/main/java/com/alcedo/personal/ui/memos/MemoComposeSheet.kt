@@ -70,7 +70,7 @@ fun MemoComposeSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .focusRequester(focusRequester),
-                placeholder = { Text("コメントを入力...") },
+                placeholder = { Text(if (sourceUrl != null) "コメントを入力（なしでも保存できます）..." else "コメントを入力...") },
                 minLines = 3,
                 maxLines = 10
             )
@@ -86,12 +86,12 @@ fun MemoComposeSheet(
                 Spacer(Modifier.weight(1f))
                 Button(
                     onClick = {
-                        if (body.isNotBlank()) {
+                        if (MemoInputRules.canSave(body, sourceUrl)) {
                             onSave(body.trim())
                             onDismiss()
                         }
                     },
-                    enabled = body.isNotBlank()
+                    enabled = MemoInputRules.canSave(body, sourceUrl)
                 ) {
                     Text("メモを保存")
                 }
