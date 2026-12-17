@@ -55,6 +55,6 @@ export function useHabits() {
     create: (input: HabitInput) => mutate(() => createHabit(serverUrl, apiKey, input), '習慣の作成に失敗しました'),
     save: async (habit: Habit) => { await mutate(() => updateHabit(serverUrl, apiKey, habit), '習慣の更新に失敗しました') },
     remove: async (habit: Habit) => { await mutate(() => deleteHabit(serverUrl, apiKey, habit), '習慣の削除に失敗しました') },
-    checkIn: async (habit: Habit) => { await mutate(() => checkInHabit(serverUrl, apiKey, habit), 'チェックインに失敗しました') },
+    checkIn: async (habit: Habit, doneDate?: string) => { await mutate(() => checkInHabit(serverUrl, apiKey, habit, doneDate), 'チェックインに失敗しました') },
   }
 }

@@ -59,6 +59,10 @@ main { display: grid; gap: 16px; }
 .habit-quick-card.done { opacity: 0.6; cursor: default; }
 .habit-quick-name { font-weight: 600; font-size: 14px; }
 .habit-quick-meta { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+.habit-yesterday { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.habit-yesterday-label { font-size: 12px; color: var(--text-muted); }
+.habit-yesterday-btn { padding: 4px 10px; border-radius: 999px; border: 1px dashed var(--text-muted); background: transparent; color: var(--text-primary); font: inherit; font-size: 12px; cursor: pointer; }
+.habit-yesterday-btn:disabled { opacity: 0.5; cursor: default; }
 .task-list, .belief-list, .habit-list { list-style:none; padding:0; margin: 0; display:grid; gap: 10px; }
 .task-list li, .belief-row, .habit-row { padding:12px; border:1px solid #eef3ff; border-radius: var(--radius); background: var(--card-bg); display:grid; gap: 10px; }
 .task-summary .title, .belief-row .title, .habit-row .title { font-weight: 700; font-size: 16px; }

@@ -55,12 +55,14 @@ class HabitRepository(private val context: Context, private val dao: HabitDao) {
     }
 
     /**
-     * Records today's check-in locally (UNSENT) and tries to push it right away.
+     * Records a check-in for [doneDate] (YYYY-MM-DD, default today) locally (UNSENT) and tries to push it right away.
      * Returns false when it is queued for retry by HabitSyncWorker instead.
      */
-    suspend fun checkIn(habitId: String): Boolean = withContext(Dispatchers.IO) {
-        val today = TimeUtils.effectiveLocalDateStr()
-        dao.insertLog(HabitLogEntity(habitId, today, Instant.now().toString(), SyncStatus.UNSENT))
+    suspend fun checkIn(
+        habitId: String,
+        doneDate: String = TimeUtils.effectiveLocalDateStr()
+    ): Boolean = withContext(Dispatchers.IO) {
+        dao.insertLog(HabitLogEntity(habitId, doneDate, Instant.now().toString(), SyncStatus.UNSENT))
         val pushed = buildClient()?.let { pushPending(it) } ?: false
         if (!pushed) HabitSyncScheduler.enqueue(context)
         pushed

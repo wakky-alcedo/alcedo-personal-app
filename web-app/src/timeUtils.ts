@@ -21,6 +21,13 @@ export function effectiveLocalDate(d: Date = new Date()): string {
   return localDateString(shifted)
 }
 
+/** 日付文字列（YYYY-MM-DD）の前日を返す */
+export function previousDay(dateStr: string): string {
+  const d = new Date(`${dateStr}T06:00:00`)
+  d.setDate(d.getDate() - 1)
+  return localDateString(d)
+}
+
 /** UTC ISO 文字列 → ローカル日付文字列（YYYY-MM-DD） */
 export function utcToLocalDateStr(iso: string): string {
   try {

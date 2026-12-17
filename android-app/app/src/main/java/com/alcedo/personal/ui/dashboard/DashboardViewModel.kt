@@ -85,10 +85,10 @@ class DashboardViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun checkInHabit(habitId: String) {
+    fun checkInHabit(habitId: String, doneDate: String = TimeUtils.effectiveLocalDateStr()) {
         // The local log row is written first, so habitsWithStatus updates immediately;
         // a failed push is retried in the background by HabitSyncWorker.
-        viewModelScope.launch { habitRepo.checkIn(habitId) }
+        viewModelScope.launch { habitRepo.checkIn(habitId, doneDate) }
     }
 
     fun syncNow() { viewModelScope.launch { syncAll() } }

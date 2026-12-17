@@ -167,9 +167,39 @@ private fun HabitsBlock(habits: List<HabitUiState>, vm: DashboardViewModel) {
                     }
                 }
 
+                YesterdayCheck(habits, onCheckIn = vm::checkInHabit)
+
                 // カレンダー（ヒートマップ）
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 HabitHeatmapContent(habits)
+            }
+        }
+    }
+}
+
+// ─── 昨日の分のチェック（つけ忘れた習慣だけ表示） ──────────────────────────
+
+@Composable
+private fun YesterdayCheck(habits: List<HabitUiState>, onCheckIn: (habitId: String, doneDate: String) -> Unit) {
+    val yesterday = com.alcedo.personal.ui.util.TimeUtils.effectiveLocalDate().minusDays(1)
+    val yesterdayStr = yesterday.format(DateTimeFormatter.ISO_LOCAL_DATE)
+    val missed = habits.filter { yesterdayStr !in it.completedDates }
+    if (missed.isEmpty()) return
+
+    Column {
+        Text("昨日（${yesterday.monthValue}/${yesterday.dayOfMonth}）の分",
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(
+            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            missed.forEach { state ->
+                FilterChip(
+                    selected = false,
+                    onClick = { onCheckIn(state.habit.id, yesterdayStr) },
+                    label = { Text(state.habit.name, style = MaterialTheme.typography.labelSmall, maxLines = 1) }
+                )
             }
         }
     }

@@ -44,11 +44,12 @@ export function getHabitLogs(serverUrl: string, apiKey: string, from: string, to
   return requestJson<HabitLog[]>(serverUrl, apiKey, `/habits/logs?${params}`, 'fetch habit logs failed')
 }
 
-export function checkInHabit(serverUrl: string, apiKey: string, habit: Habit) {
-  // doneDate is omitted on purpose: the server resolves "today" (JST, 6am boundary).
+/** Checks in for today, or for `doneDate` (YYYY-MM-DD) when recording a past day. */
+export function checkInHabit(serverUrl: string, apiKey: string, habit: Habit, doneDate?: string) {
+  // For today, doneDate is omitted on purpose: the server resolves "today" (JST, 6am boundary).
   // Sending a client-side UTC date recorded 06:00-09:00 JST check-ins as yesterday.
   return requestJson<{ habit: Habit }>(serverUrl, apiKey, `/habits/${encodeURIComponent(habit.id)}/logs`, 'habit check-in failed', {
     method: 'POST',
-    body: {},
+    body: doneDate ? { doneDate } : {},
   })
 }

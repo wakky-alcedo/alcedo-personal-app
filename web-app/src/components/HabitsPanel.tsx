@@ -2,8 +2,10 @@ import React, { useMemo, useState } from 'react'
 import HabitHeatmap from './HabitHeatmap.tsx'
 import HabitQuickCheck from './habits/HabitQuickCheck.tsx'
 import HabitRow from './habits/HabitRow.tsx'
+import HabitYesterdayCheck from './habits/HabitYesterdayCheck.tsx'
 import NewHabitForm from './habits/NewHabitForm.tsx'
 import { useHabits } from '../hooks/useHabits.ts'
+import { effectiveLocalDate } from '../timeUtils.ts'
 
 type Props = {
   compact?: boolean
@@ -22,6 +24,7 @@ export default function HabitsPanel({ compact = false }: Props) {
           <button type="button" className="compact-panel-btn" onClick={refresh} disabled={loading} title="Refresh">↺</button>
         </div>
         <HabitQuickCheck habits={activeHabits} disabled={loading} compact onCheckIn={checkIn} />
+        <HabitYesterdayCheck habits={activeHabits} doneMap={doneMap} today={effectiveLocalDate()} disabled={loading} onCheckIn={checkIn} />
         <HabitHeatmap habits={activeHabits} doneMap={doneMap} />
       </section>
     )
@@ -35,6 +38,7 @@ export default function HabitsPanel({ compact = false }: Props) {
       </div>
 
       <HabitQuickCheck habits={activeHabits} disabled={loading} compact={false} onCheckIn={checkIn} />
+      <HabitYesterdayCheck habits={activeHabits} doneMap={doneMap} today={effectiveLocalDate()} disabled={loading} onCheckIn={checkIn} />
 
       <button type="button" className="collapse-toggle" onClick={() => setListOpen(v => !v)}>
         {listOpen ? '▾' : '▸'} All habits ({habits.length})
