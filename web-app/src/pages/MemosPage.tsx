@@ -12,10 +12,19 @@ function formatDate(iso: string): string {
   }
 }
 
-const URL_REGEX = /https?:\/\/[^\s.,;!?)'"`]+/g
+// URL内の . , ? ! ) 等は有効な文字なので許可し、末尾の句読点だけ後で取り除く
+const URL_REGEX = /https?:\/\/[^\s'"`<>]+/g
+const TRAILING_PUNCT_REGEX = /[.,;:!?'"`]+$/
 
 function extractUrl(text: string): string | null {
-  return text.match(URL_REGEX)?.[0] ?? null
+  const raw = text.match(URL_REGEX)?.[0]
+  if (!raw) return null
+  let url = raw.replace(TRAILING_PUNCT_REGEX, '')
+  // 対応する "(" が無い末尾の ")" は文章の括弧として除く (Wikipedia等の括弧付きURLは維持)
+  while (url.endsWith(')') && (url.match(/\)/g)?.length ?? 0) > (url.match(/\(/g)?.length ?? 0)) {
+    url = url.slice(0, -1).replace(TRAILING_PUNCT_REGEX, '')
+  }
+  return url
 }
 
 function CopyIcon() {
