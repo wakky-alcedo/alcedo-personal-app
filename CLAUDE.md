@@ -14,6 +14,10 @@ Alcedo is a personal operating system integrating task, habit, and belief manage
 
 Phase 1 is Android → PC one-way sync for tasks, beliefs, and habits; future phases add bidirectional sync, Obsidian integration, and analytics.
 
+## Before Starting Work
+
+作業を始める前に必ず `git pull`（現在のブランチの最新化）を実行すること。未コミットの変更があって pull できない場合は、状況をユーザーに報告してから進める。
+
 ## Development Commands
 
 See `.claude/skills/run-dev-servers/SKILL.md` for all dev/build/preview commands, env vars, and startup verification.
