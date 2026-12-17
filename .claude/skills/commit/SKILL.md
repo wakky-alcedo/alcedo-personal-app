@@ -25,6 +25,8 @@ Stage and commit changes with the appropriate prefix.
 | `[android-app]` | changes only under `android-app/`  |
 | *(omit)*      | cross-cutting or repo-level change |
 
+仕様書（`docs/`）の同期分は scope の判定に含めない。例: `android-app/` + `docs/` の変更は `[android-app]` を付ける。
+
 ## Prefix rules
 
 | Prefix      | Use when                                                      |
